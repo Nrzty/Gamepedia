@@ -10,10 +10,10 @@ import com.example.repository.GameRepository;
 @Service
 public class GameService {
 
-    private static GameRepository gameRepository;
+    private final GameRepository gameRepository;
 
     public GameService(GameRepository gameRepository) {
-        GameService.gameRepository = gameRepository;
+        this.gameRepository = gameRepository;
     }
 
     public Game createGame(Game game) {
@@ -41,6 +41,7 @@ public class GameService {
 
         existingGame.setTitle(gameDetails.getTitle());
         existingGame.setPlatform(gameDetails.getPlatform());
+        existingGame.setDescription(gameDetails.getDescription());
         existingGame.setReleaseYear(gameDetails.getReleaseYear());
         existingGame.setGenre(gameDetails.getGenre());
         existingGame.setStatus(gameDetails.getStatus());

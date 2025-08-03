@@ -20,6 +20,9 @@ public class Game {
     private String title;
 
     @NotNull
+    private String description;
+
+    @NotNull
     private String genre;
 
     @NotNull
@@ -31,8 +34,13 @@ public class Game {
     @Min(1958)
     private int releaseYear;
 
-    public Game(String title, String genre, String platform, StatusEnum status, int releaseYear) {
+    public Game() {
+
+    }
+
+    public Game(String title, String description, String genre, String platform, StatusEnum status, int releaseYear) {
         this.title = title;
+        this.description = description;
         this.genre = genre;
         this.platform = platform;
         this.status = status;
@@ -45,6 +53,14 @@ public class Game {
 
     public void setId(Long id) {
         this.id = id;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
     }
 
     public String getTitle() {
